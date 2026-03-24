@@ -1,0 +1,57 @@
+{
+  "form_data": {
+    "trust_name": { 
+      "ui:priority": 1, 
+      "ui:classNames": "col-md-6 col-12" 
+    },
+    "name": { 
+      "ui:priority": 2, 
+      "ui:classNames": "col-12",
+      "firstName": { "ui:classNames": "col-md-5 col-12" },
+      "middleName": { "ui:classNames": "col-md-2 col-12" },
+      "lastName": { "ui:classNames": "col-md-5 col-12" }
+    },
+    "title_at_entity": { 
+      "ui:priority": 3, 
+      "ui:classNames": "col-md-6 col-12" 
+    },
+    "dob": { 
+      "ui:priority": 4, 
+      "ui:classNames": "col-md-6 col-12" 
+    },
+    "ownership_percentage": { 
+      "ui:priority": 5, 
+      "ui:classNames": "col-md-4 col-12" 
+    },
+    "entity_name": { 
+      "ui:priority": 6, 
+      "ui:classNames": "col-md-8 col-12" 
+    },
+    "entity_type": { 
+      "ui:priority": 7, 
+      "ui:classNames": "col-md-6 col-12" 
+    },
+    "address": { 
+      "ui:priority": 8, 
+      "ui:classNames": "col-12" 
+    },
+    "entity_address": { 
+      "ui:priority": 9, 
+      "ui:classNames": "col-12" 
+    },
+    "citizenship": { 
+      "ui:priority": 10, 
+      "ui:classNames": "col-md-6 col-12",
+      "ui:widget": "radio",
+      "ui:options": { "inline": true }
+    },
+    "tin": { 
+      "ui:priority": 11, 
+      "ui:classNames": "col-md-6 col-12" 
+    },
+    "govt_id": { 
+      "ui:priority": 11, 
+      "ui:classNames": "col-md-6 col-12" 
+    }
+  }
+}

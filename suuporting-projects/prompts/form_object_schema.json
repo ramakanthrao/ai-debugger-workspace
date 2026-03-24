@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "form_object_schema.json",
+  "title": "Combined Form Submission",
+  "type": "object",
+  "required": ["form_id", "form_data"],
+  "properties": {
+    "form_id": {
+      "type": "string",
+      "title": "Form Tracking ID",
+      "description": "Unique identifier for this submission."
+    },
+    "add_more_bo": {
+      "type": "boolean",
+      "description": "Indicates if the 'Add More Beneficial Owners' option is enabled."
+    },
+    "form_data": {
+      "$ref": "person_definitions.json#/$defs/personObject"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["file_name", "file_type", "file_size", "upload_date"],
+        "properties": {
+          "file_name": { "type": "string" },
+          "file_type": { "type": "string" },
+          "file_size": { "type": "integer", "description": "Size in bytes" },
+          "upload_date": { "type": "string", "format": "date-time" },
+          "file_uri": { "type": "string", "format": "uri" }
+        }
+      }
+    }
+  }
+}

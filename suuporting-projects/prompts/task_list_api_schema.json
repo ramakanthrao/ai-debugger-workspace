@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "task_list_api_schema.json",
+  "title": "TaskManagementResponse",
+  "type": "object",
+  "required": [
+    "project_id",
+    "project_name",
+    "project_key",
+    "owner_id",
+    "assignee_id",
+    "global_metadata",
+    "user_preferences",
+    "task_list"
+  ],
+  "properties": {
+    "project_id": { "type": "string", "format": "uuid" },
+    "project_name": { "type": "string" },
+    "project_key": { "type": "string" },
+    "owner_id": { "type": "string", "format": "uuid" },
+    "assignee_id": { "type": "string", "format": "uuid" },
+    "created_at": { "type": "string", "format": "date-time" },
+
+    "global_metadata": { "$ref": "task_schema.json#/$defs/metadata_container" },
+    "user_preferences": {
+      "type": "object",
+      "properties": {
+        "preferred_language": { "type": "string" },
+        "theme": { "type": "string" },
+        "task_layout": { "type": "string" },
+        "timezone": { "type": "string" }
+      }
+    },
+
+    "task_list": {
+      "type": "object",
+      "required": ["todo", "done"],
+      "properties": {
+        "todo": { "type": "array", "items": { "$ref": "task_schema.json" } },
+        "done": { "type": "array", "items": { "$ref": "task_schema.json" } }
+      }
+    }
+  }
+}

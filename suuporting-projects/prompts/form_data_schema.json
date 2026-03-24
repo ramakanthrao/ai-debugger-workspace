@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "form_data_schema.json",
+  "title": "Business Entity Registration Data",
+  "type": "object",
+  "required": ["individual_and_legal_entity", "control_individual", "beneficial_owners"],
+  "properties": {
+    "individual_and_legal_entity": {
+      "allOf": [
+        { "$ref": "person_definitions.json#/$defs/personObject" },
+        { "properties": { "object_type": { "const": "individual_and_legal_entity" } } }
+      ]
+    },
+    "control_individual": {
+      "allOf": [
+        { "$ref": "person_definitions.json#/$defs/personObject" },
+        { "properties": { "object_type": { "const": "control_individual" } } }
+      ]
+    },
+    "beneficial_owners": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          { "$ref": "person_definitions.json#/$defs/personObject" },
+          { "properties": { "object_type": { "const": "beneficial_owner" } } }
+        ]
+      }
+    }
+  }
+}

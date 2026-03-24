@@ -1,0 +1,12 @@
+knowledge:
+  storage:
+    type: "json"  # json or sqlite
+    path: "${KNOWLEDGE_DATA_PATH:-./data/fixes.json}"
+  
+  similarity:
+    threshold: 0.7
+    algorithm: "fuzzy"  # fuzzy or embedding
+  
+  success_tracking:
+    decay_rate: 0.1
+    min_attempts_for_confidence: 3

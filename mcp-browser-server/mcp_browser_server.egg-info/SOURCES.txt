@@ -1,0 +1,12 @@
+README.md
+pyproject.toml
+mcp_browser_server.egg-info/PKG-INFO
+mcp_browser_server.egg-info/SOURCES.txt
+mcp_browser_server.egg-info/dependency_links.txt
+mcp_browser_server.egg-info/requires.txt
+mcp_browser_server.egg-info/top_level.txt
+src/__init__.py
+src/cdp_client.py
+src/playwright_wrapper.py
+src/server.py
+tests/test_browser_server.py

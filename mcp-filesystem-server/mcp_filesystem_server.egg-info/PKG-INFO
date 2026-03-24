@@ -1,0 +1,11 @@
+Metadata-Version: 2.4
+Name: mcp-filesystem-server
+Version: 0.1.0
+Summary: Filesystem MCP server for AI Debugger
+Requires-Python: >=3.11
+Requires-Dist: mcp-base-server
+Requires-Dist: ai-debugger-shared-config
+Requires-Dist: aiofiles>=23.2.0
+Provides-Extra: dev
+Requires-Dist: pytest>=7.4.0; extra == "dev"
+Requires-Dist: pytest-asyncio>=0.21.0; extra == "dev"

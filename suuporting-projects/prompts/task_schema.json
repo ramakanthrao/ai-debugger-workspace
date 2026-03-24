@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "task_schema.json",
+  "title": "Task",
+  "type": "object",
+  "required": [
+    "id", "task_key", "task_name", "project_id", "creator_id",
+    "assignee_id", "title", "status", "priority", "task_metadata"
+  ],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "task_key": { "type": "string" },
+    "task_name": { "type": "string" },
+    "project_id": { "type": "string", "format": "uuid" },
+    "creator_id": { "type": "string", "format": "uuid" },
+    "assignee_id": { "type": "string", "format": "uuid" },
+    "title": { "type": "string" },
+    "description": { "type": "string" },
+    "status": { "type": "string" },
+    "priority": { "type": "string" },
+    "due_date": { "type": ["string", "null"], "format": "date-time" },
+    "created_date": { "type": "string", "format": "date-time" },
+    "completed_date": { "type": ["string", "null"], "format": "date-time" },
+    "form_data": { "$ref": "form_object_schema.json" },
+    "user_preferences": { "type": "object" },
+    "task_metadata": { "$ref": "#/$defs/metadata_container" }
+  },
+  "$defs": {
+    "metadata_container": {
+      "type": "object",
+      "required": ["controls"],
+      "properties": {
+        "controls": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["type", "options"],
+            "properties": {
+              "type": { "enum": ["dropdown", "radio", "checkbox", "text"] },
+              "options": {
+                "type": "object",
+                "additionalProperties": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

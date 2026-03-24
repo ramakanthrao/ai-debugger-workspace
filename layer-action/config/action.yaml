@@ -1,0 +1,26 @@
+# Action Layer Configuration
+
+action:
+  patching:
+    # Create backup before patching
+    backup_original: true
+    # Directory for backup files
+    backup_dir: "./.fix-backups"
+    # Validate syntax after patching
+    validate_syntax: true
+  
+  injection:
+    # Timeout for selector waits in milliseconds
+    timeout_ms: 5000
+    # Retry injection on failure
+    retry_on_failure: true
+  
+  retry:
+    # Maximum retry attempts
+    max_attempts: 3
+    # Base delay for exponential backoff
+    backoff_base_ms: 1000
+    # Backoff multiplier
+    backoff_multiplier: 2.0
+    # Maximum backoff delay
+    max_backoff_ms: 30000

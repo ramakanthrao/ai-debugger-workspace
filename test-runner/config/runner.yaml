@@ -1,0 +1,21 @@
+runner:
+  browser:
+    headless: false
+    slow_mo: 100
+    timeout_ms: 30000
+  
+  cdp:
+    enabled: true
+    capture_console: true
+    capture_network: true
+    pause_on_exception: true
+  
+  healing:
+    enabled: true
+    agent_url: "ws://localhost:8080"
+    max_attempts: 3
+  
+  reporting:
+    screenshots_on_failure: true
+    save_trace: true
+    output_dir: "./test-results"

@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "UserIdentity",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier for the user."
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "Primary identifier for login."
+    },
+    "password_hash": {
+      "type": "string",
+      "description": "Argon2 or bcrypt hashed password. Never store plain text."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "suspended", "pending"],
+      "default": "pending"
+    },
+    "last_login_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": ["user_id", "email", "password_hash", "status"],
+  "additionalProperties": false
+}

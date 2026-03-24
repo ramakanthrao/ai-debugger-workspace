@@ -1,0 +1,13 @@
+README.md
+pyproject.toml
+mcp_base_server.egg-info/PKG-INFO
+mcp_base_server.egg-info/SOURCES.txt
+mcp_base_server.egg-info/dependency_links.txt
+mcp_base_server.egg-info/requires.txt
+mcp_base_server.egg-info/top_level.txt
+src/__init__.py
+src/base_server.py
+src/protocol.py
+src/transport.py
+src/types.py
+tests/test_base_server.py

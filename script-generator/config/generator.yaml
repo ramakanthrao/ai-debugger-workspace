@@ -1,0 +1,57 @@
+generator:
+  jira:
+    step_fields:
+      - "Steps to Reproduce"
+      - "Reproduction Steps"
+      - "STR"
+      - "Repro Steps"
+      - "Steps"
+    
+    expected_behavior_fields:
+      - "Expected Result"
+      - "Expected Behavior"
+      - "Expected"
+    
+    actual_behavior_fields:
+      - "Actual Result"
+      - "Actual Behavior"
+      - "Actual"
+    
+    environment_fields:
+      - "Environment"
+      - "Browser"
+      - "Platform"
+  
+  output:
+    directory: "./generated-tests"
+    filename_pattern: "test_{issue_key}.spec.js"
+  
+  validation:
+    check_syntax: true
+    check_selectors: false
+    max_unknown_steps: 3
+  
+  llm:
+    enabled: true
+    enhance_unknown_steps: true
+    model: "gpt-4"
+  
+  builder:
+    indent: "  "
+    use_typescript: false
+    include_comments: true
+    default_timeout: 30000
+    screenshot_on_failure: true
+
+# Selector mappings for common elements
+selectors:
+  login: "button:has-text('Login')"
+  submit: "button[type='submit']"
+  email: "input[type='email'], input[name='email']"
+  password: "input[type='password']"
+  username: "input[name='username'], input[id='username']"
+  search: "input[type='search'], input[name='search']"
+  cancel: "button:has-text('Cancel')"
+  save: "button:has-text('Save')"
+  delete: "button:has-text('Delete')"
+  confirm: "button:has-text('Confirm')"

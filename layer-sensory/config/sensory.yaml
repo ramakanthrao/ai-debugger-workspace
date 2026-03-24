@@ -1,0 +1,22 @@
+sensory:
+  cdp:
+    domains:
+      - "Runtime"
+      - "Console"
+      - "Network"
+      - "DOM"
+      - "Debugger"
+    
+    events:
+      console: true
+      exceptions: true
+      network_failures: true
+      dom_mutations: true
+  
+  aggregation:
+    window_size_ms: 5000
+    max_events: 1000
+  
+  patterns:
+    enabled: true
+    timeout_threshold_ms: 30000

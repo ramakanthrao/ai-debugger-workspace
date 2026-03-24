@@ -1,0 +1,11 @@
+README.md
+pyproject.toml
+mcp_git_server.egg-info/PKG-INFO
+mcp_git_server.egg-info/SOURCES.txt
+mcp_git_server.egg-info/dependency_links.txt
+mcp_git_server.egg-info/requires.txt
+mcp_git_server.egg-info/top_level.txt
+src/__init__.py
+src/git_client.py
+src/server.py
+tests/test_git_server.py

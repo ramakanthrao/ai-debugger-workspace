@@ -1,0 +1,343 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yourdomain.com/schemas/person_definitions.json",
+  "title": "Business Entity Definitions",
+  "description": "Unified definitions with dynamic UI labels and strict validation rules.",
+  "$defs": {
+    "ecnObject": {
+      "type": "object",
+      "title": "Enterprise Customer Number",
+      "description": "The master key for the customer profile across the bank.",
+      "required": ["ecn_value", "status"],
+      "properties": {
+        "ecn_value": {
+          "type": "string",
+          "pattern": "^ECN-\\d{8,12}$",
+          "errorMessage": "ECN must follow the format ECN-XXXXXXXX (8-12 digits)."
+        },
+        "status": {
+          "enum": ["ACTIVE", "RESTRICTED", "CLOSED", "PROSPECT"],
+          "title": "Customer Lifecycle Status"
+        },
+        "onboarding_date": { "type": "string", "format": "date" }
+      }
+    },
+    "accountObject": {
+      "type": "object",
+      "required": ["account_number", "account_type", "currency", "balance"],
+      "properties": {
+        "account_number": {
+          "type": "string",
+          "pattern": "^\\d{10,12}$",
+          "errorMessage": "Account number must be 10 to 12 digits."
+        },
+        "account_type": {
+          "enum": ["CHECKING", "SAVINGS", "MONEY_MARKET", "CD", "LOAN"],
+          "title": "Account Category"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "default": "USD"
+        },
+        "balance": {
+          "type": "number",
+          "minimum": 0,
+          "title": "Current Available Balance"
+        },
+        "account_status": {
+          "enum": ["OPEN", "FROZEN", "DORMANT", "PENDING_CLOSURE"]
+        }
+      }
+    },
+    "citizenshipFlagEnum": {
+      "type": "string",
+      "enum": ["YES", "NO"],
+      "errorMessage": {
+        "enum": "Please select 'YES' or 'NO' for citizenship."
+      }
+    },
+    "objectTypeEnum": {
+      "type": "string",
+      "enum": ["individual_and_legal_entity", "control_individual", "beneficial_owner"],
+      "errorMessage": {
+        "enum": "Invalid object type selected."
+      }
+    },
+    "coreTypeEnum": {
+      "type": "string",
+      "enum": ["human", "entity"],
+      "description": "Determines the base data structure (Individual vs Organization).",
+      "errorMessage": {
+        "enum": "Invalid object type selected."
+      }
+    },
+    "ownerTypeEnum": {
+      "type": "string",
+      "enum": ["INDIVIDUAL", "TRUSTEE_INDIVIDUAL", "TRUSTEE_NON_INDIVIDUAL"],
+      "errorMessage": {
+        "enum": "Please select a valid Owner Type category."
+      }
+    },
+    "personObject": {
+      "type": "object",
+      "required": ["object_type", "name", "title_at_entity"],
+      "properties": {
+        "core_type": { 
+          "title": "Legal Nature",
+          "$ref": "#/$defs/coreTypeEnum",
+          "description": "Determines the base data structure (Individual vs Organization)."
+        },        
+        "object_type": { 
+          "title": "Registration Role",
+          "$ref": "#/$defs/objectTypeEnum" 
+        },
+        "name": { "$ref": "#/$defs/nameObject" },
+        "title_at_entity": {
+          "type": "string",
+          "title": "Title/Role",
+          "minLength": 3,
+          "maxLength": 50,
+          "pattern": "^[a-zA-Z0-9\\s'-]+$",
+          "errorMessage": {
+            "minLength": "Title must be at least 3 characters.",
+            "maxLength": "Title cannot exceed 50 characters.",
+            "pattern": "Title contains invalid characters (only letters, numbers, spaces, ', and - allowed)."
+          }
+        },
+        "dob": {
+          "type": "string",
+          "title": "Date of Birth",
+          "description": "Format: MM/DD/YYYY (Must be 1890 or later)",
+          "pattern": "^(0[1-9]|1[0-2])/(0[1-9]|[12]\\d|3[01])/(189[0-9]|19\\d{2}|20[0-2]\\d)$",
+          "errorMessage": "Invalid Date of Birth. Use MM/DD/YYYY and ensure year is 1890 or later."
+        },
+        "address": { "$ref": "#/$defs/addressObject" },
+        "citizenship": { 
+          "title": "US Citizen?",
+          "$ref": "#/$defs/citizenshipFlagEnum" 
+        },
+        "ownership_percentage": { "$ref": "#/$defs/ownershipPercentageObject" },
+        "entity_name": {
+          "type": "string",
+          "title": "Legal Entity Name",
+          "minLength": 3,
+          "maxLength": 50,
+          "pattern": "^[a-zA-Z0-9\\s&'.-]+$",
+          "errorMessage": {
+            "minLength": "Entity name must be at least 3 characters.",
+            "maxLength": "Entity name cannot exceed 50 characters.",
+            "pattern": "Entity name contains invalid characters."
+          }
+        },
+        "entity_type": {
+          "type": "string",
+          "title": "Legal Structure",
+          "minLength": 2,
+          "maxLength": 50,
+          "errorMessage": "Please provide the entity type (e.g. LLC, Corp)."
+        },
+        "entity_address": { "$ref": "#/$defs/addressObject" },
+        "owner_type": { 
+          "title": "Ownership Category",
+          "$ref": "#/$defs/ownerTypeEnum" 
+        },
+        "trust_name": {
+          "type": "string",
+          "title": "Full Trust Name",
+          "minLength": 3,
+          "maxLength": 50,
+          "pattern": "^[a-zA-Z0-9\\s'.-]+$",
+          "errorMessage": {
+            "minLength": "Trust name must be at least 3 characters.",
+            "pattern": "Trust name contains invalid characters."
+          }
+        },
+        "tin": {
+          "type": "object",
+          "title": "Taxpayer ID (TIN)",
+          "required": ["type", "value"],
+          "properties": {
+            "type": { "enum": ["SSN", "EIN", "ITIN"] },
+            "value": { "type": "string", "pattern": "^\\d{9}$" }
+          },
+          "errorMessage": {
+            "required": "TIN type and value are required for US Citizens.",
+            "properties": {
+              "value": "TIN must be exactly 9 digits."
+            }
+          }
+        },
+        "govt_id": { "$ref": "#/$defs/govtIdObject" },
+        "related_parties": {
+          "type": "array",
+          "description": "The list of Individuals, Beneficial Owners, and Control Persons.",
+          "items": { "$ref": "#/$defs/personObject" }
+        },
+        "accounts": {
+          "type": "array",
+          "title": "Financial Accounts",
+          "items": { "$ref": "#/$defs/accountObject" }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "object_type": { "const": "beneficial_owner" } } },
+          "then": { "required": ["owner_type", "dob", "ownership_percentage", "address", "citizenship"] }
+        },
+        {
+          "if": { "properties": { "object_type": { "const": "individual_and_legal_entity" } } },
+          "then": { "required": ["entity_name", "entity_type", "entity_address"] }
+        },
+        {
+          "if": { "properties": { "object_type": { "const": "control_individual" } } },
+          "then": { "required": ["dob", "address", "citizenship"] }
+        },
+        {
+          "if": { "properties": { "citizenship": { "const": "YES" } } },
+          "then": { "required": ["tin"] }
+        },
+        {
+          "if": { "properties": { "citizenship": { "const": "NO" } } },
+          "then": { "required": ["govt_id"] }
+        },
+        {
+          "if": { "properties": { "owner_type": { "const": "TRUSTEE_NON_INDIVIDUAL" } } },
+          "then": { "required": ["trust_name", "entity_name"] }
+        },
+        {
+          "if": { "properties": { "owner_type": { "const": "TRUSTEE_INDIVIDUAL" } } },
+          "then": { "required": ["trust_name"] }
+        },
+        {
+          "if": { "properties": { "owner_type": { "const": "INDIVIDUAL" } } },
+          "then": {
+            "properties": {
+              "name": {
+                "properties": {
+                  "firstName": { "title": "First name of individual" },
+                  "lastName": { "title": "Last name of individual" }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "owner_type": { "const": "TRUSTEE_INDIVIDUAL" } } },
+          "then": {
+            "properties": {
+              "name": {
+                "properties": {
+                  "firstName": { "title": "First name of trustee individual" },
+                  "lastName": { "title": "Last name of trustee individual" }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "nameObject": {
+      "type": "object",
+      "required": ["firstName", "lastName"],
+      "properties": {
+        "firstName": {
+          "type": "string",
+          "title": "First Name",
+          "minLength": 3,
+          "maxLength": 15,
+          "pattern": "^[a-zA-Z'-]+$",
+          "errorMessage": {
+            "minLength": "First name should have minimum of 3 characters",
+            "pattern": "Invalid format. Only a-z, ', and - allowed"
+          }
+        },
+        "middleName": {
+          "type": "string",
+          "title": "Middle Initial/Name",
+          "maxLength": 3,
+          "pattern": "^[a-zA-Z]*$",
+          "errorMessage": "Middle initial/name can only contain letters (max 3)."
+        },
+        "lastName": {
+          "type": "string",
+          "title": "Last Name",
+          "minLength": 3,
+          "maxLength": 22,
+          "pattern": "^[a-zA-Z'-]+$",
+          "errorMessage": {
+            "minLength": "Last name should have minimum of 3 characters",
+            "pattern": "Invalid format. Only a-z, ', and - allowed"
+          }
+        }
+      }
+    },
+    "addressObject": {
+      "type": "object",
+      "required": ["address1", "city", "state", "zipCode"],
+      "properties": {
+        "address1": {
+          "type": "string",
+          "title": "Address Line 1",
+          "minLength": 3,
+          "maxLength": 30,
+          "errorMessage": {
+            "minLength": "Address Line 1 must be at least 3 characters.",
+            "maxLength": "Address Line 1 cannot exceed 30 characters."
+          }
+        },
+        "address2": { 
+          "type": "string", 
+          "title": "Address Line 2",
+          "maxLength": 30 
+        },
+        "city": {
+          "type": "string",
+          "title": "City",
+          "minLength": 3,
+          "maxLength": 15,
+          "errorMessage": "City must be between 3 and 15 characters."
+        },
+        "state": {
+          "type": "string",
+          "title": "State Code",
+          "pattern": "^[A-Z]{2}$",
+          "errorMessage": "State must be a 2-letter uppercase code (e.g., NY)."
+        },
+        "zipCode": {
+          "type": "string",
+          "title": "Zip Code",
+          "pattern": "^\\d{5}(-\\d{4})?$",
+          "errorMessage": "Zip Code must be 5 digits (e.g., 12345) or ZIP+4."
+        }
+      }
+    },
+    "govtIdObject": {
+      "type": "object",
+      "title": "Government ID (Non-US)",
+      "required": ["id_number", "issuing_country"],
+      "properties": {
+        "id_number": {
+          "type": "string",
+          "title": "ID Number",
+          "minLength": 3,
+          "maxLength": 40,
+          "errorMessage": "ID number must be between 3 and 40 characters."
+        },
+        "issuing_country": {
+          "type": "string",
+          "title": "Issuing Country",
+          "pattern": "^[A-Z]{2,3}$",
+          "errorMessage": "Country must be a 2 or 3 letter ISO code."
+        }
+      },
+      "errorMessage": "Government ID details are required for non-citizens."
+    },
+    "ownershipPercentageObject": {
+      "type": "string",
+      "title": "Equity Percentage",
+      "pattern": "^(100|[1-9]?\\d)%$",
+      "errorMessage": "Ownership must be a percentage between 0% and 100% (e.g., 25%)."
+    }
+  }
+}

@@ -1,0 +1,64 @@
+# Brain Layer Configuration
+
+# LLM Settings
+llm:
+  # Temperature for analysis (lower = more deterministic)
+  analysis_temperature: 0.3
+  # Temperature for fix generation
+  generation_temperature: 0.4
+  # Maximum tokens for responses
+  max_tokens: 2000
+  # Request timeout in seconds
+  timeout: 60
+
+# DOM Processing
+dom:
+  # Maximum DOM snapshot length in characters
+  max_length: 10000
+  # Truncation strategy: 'end' or 'smart'
+  truncation: smart
+
+# Event Processing
+events:
+  # Maximum number of recent events to include
+  max_events: 20
+  # Event types to prioritize
+  priority_types:
+    - error
+    - console_error
+    - network_error
+    - element_not_found
+
+# Knowledge Base Integration
+knowledge_base:
+  # Prefer KB fixes over LLM generation
+  prefer_kb: true
+  # Minimum confidence for KB fix acceptance
+  min_confidence: 0.7
+  # Record successful fixes to KB
+  record_success: true
+
+# Selector Healing
+selector:
+  # Maximum alternative selectors to generate
+  max_alternatives: 5
+  # Minimum robustness score to accept
+  min_robustness: 0.6
+  # Selector types to try (in order)
+  try_types:
+    - css
+    - xpath
+    - id
+    - text
+
+# Fix Generation
+fix:
+  # Available fix strategies
+  strategies:
+    - selector_update
+    - add_wait
+    - retry_logic
+    - assertion_change
+    - refactor
+  # Maximum code changes per fix
+  max_changes: 5

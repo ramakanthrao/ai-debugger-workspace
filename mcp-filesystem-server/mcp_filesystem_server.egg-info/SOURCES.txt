@@ -1,0 +1,11 @@
+README.md
+pyproject.toml
+mcp_filesystem_server.egg-info/PKG-INFO
+mcp_filesystem_server.egg-info/SOURCES.txt
+mcp_filesystem_server.egg-info/dependency_links.txt
+mcp_filesystem_server.egg-info/requires.txt
+mcp_filesystem_server.egg-info/top_level.txt
+src/__init__.py
+src/fs_operations.py
+src/server.py
+tests/test_filesystem_server.py
